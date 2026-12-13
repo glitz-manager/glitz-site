@@ -12,7 +12,7 @@
     { key: 'liens', label: 'En un clic (les liens de glitz.be/liens)', isNew: true, el: '#liens', opts: [
       { name: 'Sous l’accueil, fond noir', set: { theme: 'black' } },
       { name: 'Sous l’accueil, fond doré', set: { theme: 'gold' } },
-      { name: 'En bas de page, avant le contact', set: { theme: 'black', pos: 'bottom' } } ] },
+      { name: 'Tout en bas de page, sous le contact', set: { theme: 'black', pos: 'bottom' } } ] },
     { key: 'apropos', label: 'À propos', el: '#about', opts: [
       { name: 'Fond noir + grande photo (sur scène, rideau rouge)', s123: true, set: { theme: 'black', v: 'photo' } },
       { name: 'Fond noir + chiffres clés', set: { theme: 'black' } },
@@ -44,7 +44,7 @@
       { name: 'Cinzel + Lato', set: {} } ] }
   ];
   var LET = 'abc';
-  var DEFAULTS = 'bbabbabbbbb'; // look of version 1
+  var DEFAULTS = 'bbcbbabbbbb'; // look of version 1
 
   function fromCode(code) {
     var c = {}; BLOCKS.forEach(function (b, i) { var l = (code || '')[i], k = LET.indexOf(l); c[b.key] = k >= 0 && k < b.opts.length ? k : LET.indexOf(DEFAULTS[i]); }); return c;
@@ -56,8 +56,8 @@
       ['theme', 'v', 'buttons', 'font'].forEach(function (a) { delete el.dataset[a]; });
       var set = b.opts[c[b.key]].set; Object.keys(set).forEach(function (a) { if (a !== 'pos') el.dataset[a] = set[a]; });
       if (b.key === 'liens') {
-        var anchor = set.pos === 'bottom' ? document.getElementById('booking') : document.getElementById('about');
-        if (anchor && el.nextElementSibling !== anchor) anchor.parentNode.insertBefore(el, anchor);
+        if (set.pos === 'bottom') { var bk = document.getElementById('booking'); if (bk) bk.parentNode.insertBefore(el, bk.nextSibling); }
+        else { var ab = document.getElementById('about'); if (ab && el.nextElementSibling !== ab) ab.parentNode.insertBefore(el, ab); }
       }
     });
   }

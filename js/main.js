@@ -46,15 +46,23 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function parseDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
   function safeUrl(u) { return /^https:\/\//i.test(u || '') ? u : ''; }
-  function item(d) {
+  function item(d, upcoming) {
+    var EV = window.GLITZ_EV;
     var dt = parseDate(d.date), loc = LOCALES[lang];
     var day = dt.getDate(), mon = dt.toLocaleDateString(loc, { month: 'short' }).replace('.', ''), yr = dt.getFullYear();
     var wd = dt.toLocaleDateString(loc, { weekday: 'long' });
     var place = [d.lieu, d.adresse].filter(Boolean).join(' · ');
-    var url = safeUrl(d.billets);
+    var acts = '';
+    if (upcoming) {
+      var tk = EV.safeUrl(d.billets), map = EV.mapsUrl(d), web = EV.safeUrl(d.site);
+      if (tk) acts += '<a class="ico" href="' + esc(tk) + '" target="_blank" rel="noopener" title="' + esc(t('dates.tickets')) + '" aria-label="' + esc(t('dates.tickets')) + '"><i class="ti ti-ticket" aria-hidden="true"></i></a>';
+      if (map) acts += '<a class="ico" href="' + esc(map) + '" target="_blank" rel="noopener" title="' + esc(t('dates.map')) + '" aria-label="' + esc(t('dates.map')) + '"><i class="ti ti-map-pin" aria-hidden="true"></i></a>';
+      if (web) acts += '<a class="ico" href="' + esc(web) + '" target="_blank" rel="noopener" title="' + esc(t('dates.site')) + '" aria-label="' + esc(t('dates.site')) + '"><i class="ti ti-world" aria-hidden="true"></i></a>';
+      if (EV.hasDetails(d)) acts += '<a class="btn small" href="event.html?e=' + encodeURIComponent(EV.id(d)) + '">' + esc(t('dates.details')) + '</a>';
+    }
     return '<li><div class="dday"><b>' + day + '</b><span>' + esc(mon) + ' ' + yr + '</span></div>' +
       '<div><div class="dtitle">' + esc(d.titre) + '</div><div class="dplace">' + esc(wd) + (d.heure ? ' · ' + esc(d.heure) : '') + (place ? ' · ' + esc(place) : '') + '</div></div>' +
-      (url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t('dates.tickets')) + '</a>' : '<span></span>') + '</li>';
+      '<div class="dacts">' + acts + '</div></li>';
   }
   function renderDates() {
     var today = new Date(); today.setHours(0, 0, 0, 0);
@@ -62,11 +70,11 @@
     // a concert counts as upcoming only from the day after today: on the day itself it moves to "recent"
     var up = all.filter(function (d) { return parseDate(d.date) > today; }).sort(function (a, b) { return parseDate(a.date) - parseDate(b.date); });
     var past = all.filter(function (d) { return parseDate(d.date) <= today; }).sort(function (a, b) { return parseDate(b.date) - parseDate(a.date); }).slice(0, 10);
-    document.getElementById('upcoming').innerHTML = up.length ? up.map(item).join('') : '<li class="status">' + esc(t('dates.none')) + '</li>';
+    document.getElementById('upcoming').innerHTML = up.length ? up.map(function (d) { return item(d, true); }).join('') : '<li class="status">' + esc(t('dates.none')) + '</li>';
     // at least 6 dates on screen: if fewer than 6 are upcoming, show recent ones too (at least 2 when we do)
     var shown = up.length >= 6 ? 0 : Math.min(past.length, Math.max(2, 6 - up.length));
-    document.getElementById('recent').innerHTML = past.slice(0, shown).map(item).join('');
-    document.getElementById('past').innerHTML = past.slice(shown).map(item).join('');
+    document.getElementById('recent').innerHTML = past.slice(0, shown).map(function (d) { return item(d, false); }).join('');
+    document.getElementById('past').innerHTML = past.slice(shown).map(function (d) { return item(d, false); }).join('');
     pastState.shown = shown; pastState.more = past.length - shown;
     updatePast();
     ['hero-next', 'liens-next'].forEach(function (id) {
@@ -75,7 +83,7 @@
         var n = up[0], dt = parseDate(n.date), url = safeUrl(n.billets);
         hn.innerHTML = '<b><i class="ti ti-ticket" aria-hidden="true"></i> ' + esc(t('hero.next')) + '</b><small>' +
           esc(dt.toLocaleDateString(LOCALES[lang], { day: 'numeric', month: 'long' })) + ' · ' + esc(n.lieu || n.titre) + '</small>';
-        hn.href = url || '#dates'; if (url) { hn.target = '_blank'; hn.rel = 'noopener'; } else { hn.removeAttribute('target'); hn.removeAttribute('rel'); }
+        var EVd = window.GLITZ_EV; if (!url && EVd.hasDetails(n)) { hn.href = 'event.html?e=' + encodeURIComponent(EVd.id(n)); } else hn.href = url || '#dates'; if (url) { hn.target = '_blank'; hn.rel = 'noopener'; } else { hn.removeAttribute('target'); hn.removeAttribute('rel'); }
         hn.hidden = false;
       } else hn.hidden = true;
     });

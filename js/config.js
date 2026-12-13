@@ -5,5 +5,5 @@ window.GLITZ_CONFIG = {
   dataUrl: "",
   // Chosen look, one letter per block (menu, accueil, en un clic, à propos, dates, écouter, The Voice,
   // chanteuses, galerie, contact, police). Try others with ?choix at the end of the address.
-  styles: "bbabbabbbbb"
+  styles: "bbcbbabbbbb"
 };
