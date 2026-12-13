@@ -2,7 +2,7 @@
   'use strict';
   var I18N = window.GLITZ_I18N, CFG = window.GLITZ_CONFIG || {};
   var LOCALES = { fr: 'fr-BE', en: 'en-GB', nl: 'nl-BE' };
-  var lang = 'fr', data = { dates: [], photos: [] };
+  var lang = 'fr', data = { dates: [], photos: [] }, pastState = { shown: 0, more: 0 };
 
   // ---------- language ----------
   function pickLang() {
@@ -19,8 +19,6 @@
     document.querySelectorAll('[data-i18n-label]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); });
     document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
     document.querySelectorAll('.track').forEach(function (tr) { setState(tr, tr.classList.contains('playing')); });
-    var tp = document.getElementById('toggle-past');
-    tp.textContent = t(tp.getAttribute('aria-expanded') === 'true' ? 'dates.hidepast' : 'dates.showpast');
     renderDates();
   }
   document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { applyLang(b.dataset.lang); }); });
@@ -63,10 +61,14 @@
     var all = (data.dates || []).filter(function (d) { return parseDate(d.date); });
     // a concert counts as upcoming only from the day after today: on the day itself it moves to "recent"
     var up = all.filter(function (d) { return parseDate(d.date) > today; }).sort(function (a, b) { return parseDate(a.date) - parseDate(b.date); });
-    var past = all.filter(function (d) { return parseDate(d.date) < today; }).sort(function (a, b) { return parseDate(b.date) - parseDate(a.date); }).slice(0, 10);
+    var past = all.filter(function (d) { return parseDate(d.date) <= today; }).sort(function (a, b) { return parseDate(b.date) - parseDate(a.date); }).slice(0, 10);
     document.getElementById('upcoming').innerHTML = up.length ? up.map(item).join('') : '<li class="status">' + esc(t('dates.none')) + '</li>';
-    document.getElementById('past').innerHTML = past.map(item).join('');
-    document.getElementById('toggle-past').parentNode.hidden = !past.length;
+    // at least 6 dates on screen: if fewer than 6 are upcoming, show recent ones too (at least 2 when we do)
+    var shown = up.length >= 6 ? 0 : Math.min(past.length, Math.max(2, 6 - up.length));
+    document.getElementById('recent').innerHTML = past.slice(0, shown).map(item).join('');
+    document.getElementById('past').innerHTML = past.slice(shown).map(item).join('');
+    pastState.shown = shown; pastState.more = past.length - shown;
+    updatePast();
     ['hero-next', 'liens-next'].forEach(function (id) {
       var hn = document.getElementById(id); if (!hn) return;
       if (up.length) {
@@ -79,7 +81,14 @@
     });
   }
   var tp = document.getElementById('toggle-past'), pw = document.getElementById('past-wrap');
-  tp.addEventListener('click', function () { var o = pw.hidden; pw.hidden = !o; tp.setAttribute('aria-expanded', o); tp.textContent = t(o ? 'dates.hidepast' : 'dates.showpast'); });
+  function updatePast() {
+    var open = tp.getAttribute('aria-expanded') === 'true';
+    pw.hidden = !open;
+    document.getElementById('past-block').hidden = !(pastState.shown || open);
+    tp.parentNode.hidden = !pastState.more;
+    tp.textContent = t(open ? 'dates.hidepast' : (pastState.shown ? 'dates.showmore' : 'dates.showpast'));
+  }
+  tp.addEventListener('click', function () { tp.setAttribute('aria-expanded', tp.getAttribute('aria-expanded') !== 'true'); updatePast(); });
 
   // ---------- gallery ----------
   var photos = [], cur = 0, lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img');

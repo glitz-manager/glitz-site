@@ -105,11 +105,12 @@
     <p class="lead" data-i18n="dates.lead">Venez nous écouter en live.</p>
     <h3 data-i18n="dates.upcoming">Prochaines dates</h3>
     <ul class="dlist" id="upcoming"><li class="status">…</li></ul>
-    <div class="more"><button class="btn" type="button" id="toggle-past" aria-expanded="false" aria-controls="past-wrap" data-i18n="dates.showpast">Voir les dates passées</button></div>
-    <div id="past-wrap" hidden>
+    <div id="past-block" hidden>
       <h3 data-i18n="dates.past">Dates récentes</h3>
-      <ul class="dlist past" id="past"></ul>
+      <ul class="dlist past" id="recent"></ul>
+      <div id="past-wrap" hidden><ul class="dlist past" id="past"></ul></div>
     </div>
+    <div class="more"><button class="btn" type="button" id="toggle-past" aria-expanded="false" aria-controls="past-wrap">Voir les dates passées</button></div>
   </div>
 </section>
 
