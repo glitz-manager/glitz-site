@@ -15,18 +15,12 @@
     var d = (dates || []).filter(function (x) { return EV.id(x) === id; })[0];
     if (!d) { box.innerHTML = '<p><a href="./#dates">' + esc(t('ev.notfound')) + '</a></p>'; return; }
     document.title = 'GLITZ! · ' + d.titre;
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d.date), dt = new Date(+m[1], m[2] - 1, +m[3]);
-    var when = dt.toLocaleDateString(LOCALES[lang], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (d.heure ? ' · ' + d.heure : '');
-    var tk = EV.safeUrl(d.billets), map = EV.mapsUrl(d), web = EV.safeUrl(d.site);
-    var html = '<a class="back" href="./#dates"><i class="ti ti-arrow-left" aria-hidden="true"></i>' + esc(t('ev.back')) + '</a>' +
-      '<h1>' + esc(d.titre) + '</h1><dl>' +
-      '<dt>' + esc(t('ev.when')) + '</dt><dd>' + esc(when) + '</dd>' +
-      ((d.lieu || d.adresse) ? '<dt>' + esc(t('ev.where')) + '</dt><dd>' + esc(d.lieu) + (d.adresse ? '<br>' + esc(d.adresse) : '') + '</dd>' : '') +
-      (d.infos ? '<dt>' + esc(t('ev.infos')) + '</dt><dd>' + esc(d.infos) + '</dd>' : '') + '</dl><div class="ctas">' +
-      (tk ? '<a class="btn main" href="' + esc(tk) + '" target="_blank" rel="noopener"><i class="ti ti-ticket" aria-hidden="true"></i>' + esc(t('ev.tickets')) + '</a>' : '') +
-      (map ? '<a class="btn" href="' + esc(map) + '" target="_blank" rel="noopener"><i class="ti ti-map-pin" aria-hidden="true"></i>' + esc(t('ev.map')) + '</a>' : '') +
-      (web ? '<a class="btn" href="' + esc(web) + '" target="_blank" rel="noopener"><i class="ti ti-world" aria-hidden="true"></i>' + esc(t('ev.site')) + '</a>' : '') + '</div>';
-    box.innerHTML = html;
+    var back = '<a class="btn small back" href="./#dates" id="ev-back"><i class="ti ti-arrow-left" aria-hidden="true"></i>' + esc(t('ev.back')) + '</a>';
+    box.innerHTML = back + EV.detailHtml(d, t, lang, 'h1');
+    document.getElementById('ev-back').addEventListener('click', function (e) {
+      // came from our own site: go back to where the visitor was; otherwise open the dates section
+      if (document.referrer && document.referrer.indexOf(location.origin) === 0 && history.length > 1) { e.preventDefault(); history.back(); }
+    });
     var ld = { '@context': 'https://schema.org', '@type': 'Event', name: d.titre, startDate: d.date + (d.heure ? 'T' + d.heure : ''),
       location: { '@type': 'Place', name: d.lieu, address: d.adresse }, performer: { '@type': 'MusicGroup', name: 'GLITZ!' } };
     var sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);

@@ -223,3 +223,24 @@ html { scroll-padding-top:80px; }
 .event-page dd { margin:0; font-size:18px; }
 .event-page .ctas { justify-content:flex-start; }
 .back { display:inline-flex; gap:6px; align-items:center; color:var(--muted); text-decoration:none; }
+
+/* concert details: pop-up / unfolding block / Retour */
+.event-page .back { margin-bottom:18px; }
+.event-page .back i { margin-right:6px; }
+.event-page .ev-dl, .ev-box .ev-dl { display:grid; grid-template-columns:110px 1fr; gap:14px 18px; margin:0 0 24px; }
+.ev-box .ev-dl dt, .event-page .ev-dl dt { color:var(--muted); text-transform:uppercase; font-size:13px; letter-spacing:.05em; padding-top:3px; }
+.ev-box .ev-dl dd { margin:0; font-size:17px; }
+.ev-box .ctas, .event-page .ctas { justify-content:flex-start; }
+.ev-box { position:relative; }
+.ev-box .ev-title { font-family:var(--head-font); color:var(--gold-text); font-size:26px; margin:0 44px 20px 0; }
+.ev-x { position:absolute; top:-6px; right:-6px; width:40px; height:40px; border-radius:50%; border:1.5px solid #ECCC6E; background:transparent; color:var(--gold-text); font-size:26px; line-height:1; cursor:pointer; }
+.ev-x:hover, .ev-x:focus-visible { background:#ECCC6E; color:#000; outline:none; }
+.ev-dialog { width:min(680px, calc(100vw - 40px)); max-height:calc(100vh - 60px); overflow:auto; background:#000; color:var(--text); border:1.5px solid #ECCC6E; border-radius:14px; padding:34px 32px 28px; --gold-text:#ECCC6E; --muted:#a59d8c; --text:#f2ede2; }
+.ev-dialog::backdrop { background:rgba(0,0,0,.75); }
+.dlist li.ev-inline { display:block; padding:16px 0 20px; }
+.dlist li.ev-inline .ev-box { background:#000; color:#f2ede2; border:1.5px solid #ECCC6E; border-radius:12px; padding:22px 18px 18px; --gold-text:#ECCC6E; --muted:#a59d8c; }
+.dlist li.ev-inline .ev-x { top:8px; right:8px; }
+.dlist li.ev-inline .ev-dl { grid-template-columns:1fr; gap:4px; }
+.dlist li.ev-inline .ev-dl dd { margin-bottom:10px; }
+.dlist li.ev-inline .btn { grid-column:auto; }
+.dlist li { scroll-margin-top:90px; }

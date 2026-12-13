@@ -50,5 +50,21 @@ window.GLITZ_EV = (function () {
     if (!cfg.dataUrl) return local();
     return getJSON(cfg.dataUrl).then(function (d) { if (!d || !Array.isArray(d.dates)) throw new Error('bad'); return d.dates; }).catch(local);
   }
-  return { id: id, safeUrl: safeUrl, mapsUrl: mapsUrl, hasDetails: hasDetails, loadDates: loadDates, csvToDates: csvToDates };
+  var LOCALES = { fr: 'fr-BE', en: 'en-GB', nl: 'nl-BE' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // Title + when/where/info + buttons; tag = 'h1' on the event page, 'h3' in the pop-up.
+  function detailHtml(d, t, lang, tag) {
+    tag = tag || 'h1';
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d.date), dt = new Date(+m[1], m[2] - 1, +m[3]);
+    var when = dt.toLocaleDateString(LOCALES[lang] || 'fr-BE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (d.heure ? ' · ' + d.heure : '');
+    var tk = safeUrl(d.billets), map = mapsUrl(d), web = safeUrl(d.site);
+    return '<' + tag + ' class="ev-title">' + esc(d.titre) + '</' + tag + '><dl class="ev-dl">' +
+      '<dt>' + esc(t('ev.when')) + '</dt><dd>' + esc(when) + '</dd>' +
+      ((d.lieu || d.adresse) ? '<dt>' + esc(t('ev.where')) + '</dt><dd>' + esc(d.lieu) + (d.adresse ? '<br>' + esc(d.adresse) : '') + '</dd>' : '') +
+      (d.infos ? '<dt>' + esc(t('ev.infos')) + '</dt><dd>' + esc(d.infos) + '</dd>' : '') + '</dl><div class="ctas ev-ctas">' +
+      (tk ? '<a class="btn main" href="' + esc(tk) + '" target="_blank" rel="noopener"><i class="ti ti-ticket" aria-hidden="true"></i>' + esc(t('ev.tickets')) + '</a>' : '') +
+      (map ? '<a class="btn" href="' + esc(map) + '" target="_blank" rel="noopener"><i class="ti ti-map-pin" aria-hidden="true"></i>' + esc(t('ev.map')) + '</a>' : '') +
+      (web ? '<a class="btn" href="' + esc(web) + '" target="_blank" rel="noopener"><i class="ti ti-world" aria-hidden="true"></i>' + esc(t('ev.site')) + '</a>' : '') + '</div>';
+  }
+  return { detailHtml: detailHtml, id: id, safeUrl: safeUrl, mapsUrl: mapsUrl, hasDetails: hasDetails, loadDates: loadDates, csvToDates: csvToDates };
 })();

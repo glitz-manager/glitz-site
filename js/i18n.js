@@ -1,7 +1,7 @@
 // Texts of the site. French is the reference; EN and NL are translations to proofread.
 window.GLITZ_I18N = {
   fr: {
-    "dates.map":"Plan d’accès","dates.site":"Site de l’événement","dates.details":"Détails","ev.back":"Toutes nos dates","ev.when":"Quand","ev.where":"Où","ev.infos":"Infos","ev.tickets":"Réserver","ev.map":"Voir sur la carte","ev.site":"Site de l’événement","ev.notfound":"Cette date n’existe plus. Voir toutes nos dates.",
+    "dates.map":"Plan d’accès","dates.site":"Site de l’événement","dates.details":"Détails","ev.back":"Retour","ev.close":"Fermer","ev.when":"Quand","ev.where":"Où","ev.infos":"Infos","ev.tickets":"Réserver","ev.map":"Voir sur la carte","ev.site":"Site de l’événement","ev.notfound":"Cette date n’existe plus. Voir toutes nos dates.",
     "dates.showmore":"Voir plus de dates passées",
     "liens.title":"En un clic","liens.voice":"Revivez notre blind à The Voice","liens.dates":"Découvrez toutes nos dates","liens.listen":"Écoutez GLITZ! en live","liens.youtube":"Regardez nos vidéos YouTube","liens.pro":"Programmateurs : contactez-nous","nav.liens":"Liens",
     "nav.about":"À propos","nav.dates":"Dates","nav.listen":"Écouter","nav.voice":"The Voice","nav.singers":"Chanteuses","nav.gallery":"Galerie","nav.booking":"Booking",
@@ -25,7 +25,7 @@ window.GLITZ_I18N = {
     "footer.links":"Tous nos liens","footer.rights":"Tous droits réservés"
   },
   en: {
-    "dates.map":"Map","dates.site":"Event website","dates.details":"Details","ev.back":"All our dates","ev.when":"When","ev.where":"Where","ev.infos":"Info","ev.tickets":"Tickets","ev.map":"Show on map","ev.site":"Event website","ev.notfound":"This date no longer exists. See all our dates.",
+    "dates.map":"Map","dates.site":"Event website","dates.details":"Details","ev.back":"Back","ev.close":"Close","ev.when":"When","ev.where":"Where","ev.infos":"Info","ev.tickets":"Tickets","ev.map":"Show on map","ev.site":"Event website","ev.notfound":"This date no longer exists. See all our dates.",
     "dates.showmore":"Show more past dates",
     "liens.title":"In one click","liens.voice":"Watch our blind audition on The Voice","liens.dates":"See all our dates","liens.listen":"Listen to GLITZ! live","liens.youtube":"Watch our YouTube videos","liens.pro":"Promoters: contact us","nav.liens":"Links",
     "nav.about":"About","nav.dates":"Dates","nav.listen":"Listen","nav.voice":"The Voice","nav.singers":"Singers","nav.gallery":"Gallery","nav.booking":"Booking",
@@ -49,7 +49,7 @@ window.GLITZ_I18N = {
     "footer.links":"All our links","footer.rights":"All rights reserved"
   },
   nl: {
-    "dates.map":"Routebeschrijving","dates.site":"Website van het evenement","dates.details":"Details","ev.back":"Al onze data","ev.when":"Wanneer","ev.where":"Waar","ev.infos":"Info","ev.tickets":"Tickets","ev.map":"Bekijk op de kaart","ev.site":"Website van het evenement","ev.notfound":"Deze datum bestaat niet meer. Bekijk al onze data.",
+    "dates.map":"Routebeschrijving","dates.site":"Website van het evenement","dates.details":"Details","ev.back":"Terug","ev.close":"Sluiten","ev.when":"Wanneer","ev.where":"Waar","ev.infos":"Info","ev.tickets":"Tickets","ev.map":"Bekijk op de kaart","ev.site":"Website van het evenement","ev.notfound":"Deze datum bestaat niet meer. Bekijk al onze data.",
     "dates.showmore":"Toon meer voorbije data",
     "liens.title":"In één klik","liens.voice":"Bekijk onze blind audition bij The Voice","liens.dates":"Bekijk al onze data","liens.listen":"Luister live naar GLITZ!","liens.youtube":"Bekijk onze YouTube-video’s","liens.pro":"Programmatoren: contacteer ons","nav.liens":"Links",
     "nav.about":"Over ons","nav.dates":"Data","nav.listen":"Luisteren","nav.voice":"The Voice","nav.singers":"Zangeressen","nav.gallery":"Galerij","nav.booking":"Booking",

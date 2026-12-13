@@ -59,7 +59,7 @@
       if (tk) acts += '<a class="ico" href="' + esc(tk) + '" target="_blank" rel="noopener" title="' + esc(t('dates.tickets')) + '" aria-label="' + esc(t('dates.tickets')) + '"><i class="ti ti-ticket" aria-hidden="true"></i></a>';
       if (map) acts += '<a class="ico" href="' + esc(map) + '" target="_blank" rel="noopener" title="' + esc(t('dates.map')) + '" aria-label="' + esc(t('dates.map')) + '"><i class="ti ti-map-pin" aria-hidden="true"></i></a>';
       if (web) acts += '<a class="ico" href="' + esc(web) + '" target="_blank" rel="noopener" title="' + esc(t('dates.site')) + '" aria-label="' + esc(t('dates.site')) + '"><i class="ti ti-world" aria-hidden="true"></i></a>';
-      if (EV.hasDetails(d)) acts += '<a class="btn small" href="event.html?e=' + encodeURIComponent(EV.id(d)) + '">' + esc(t('dates.details')) + '</a>';
+      if (EV.hasDetails(d)) acts += '<a class="btn small det" data-ev="' + esc(EV.id(d)) + '" aria-expanded="false" href="event.html?e=' + encodeURIComponent(EV.id(d)) + '">' + esc(t('dates.details')) + '</a>';
     }
     return '<li><div class="dday"><b>' + day + '</b><span>' + esc(mon) + ' ' + yr + '</span></div>' +
       '<div><div class="dtitle">' + esc(d.titre) + '</div><div class="dplace">' + esc(wd) + (d.heure ? ' · ' + esc(d.heure) : '') + (place ? ' · ' + esc(place) : '') + '</div></div>' +
@@ -90,6 +90,51 @@
     });
   }
   var tp = document.getElementById('toggle-past'), pw = document.getElementById('past-wrap');
+  // ---------- concert details: pop-up on wide screens, unfolds under the date on phones ----------
+  function findEv(id) { return (data.dates || []).filter(function (x) { return window.GLITZ_EV.id(x) === id; })[0]; }
+  var dlg = null;
+  function closeInline() {
+    document.querySelectorAll('.dlist li.ev-inline').forEach(function (n) { n.remove(); });
+    document.querySelectorAll('.det[aria-expanded="true"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+  }
+  function openDetails(id, btn) {
+    var d = findEv(id); if (!d) return false;
+    var html = window.GLITZ_EV.detailHtml(d, t, lang, 'h3');
+    if (window.matchMedia('(max-width: 700px)').matches) {
+      var li = btn && btn.closest('li');
+      if (!li) { li = document.querySelector('.det[data-ev="' + id + '"]'); li = li && li.closest('li'); }
+      if (!li) return false;
+      var open = li.nextElementSibling && li.nextElementSibling.classList.contains('ev-inline');
+      closeInline();
+      if (open) return true;
+      var x = document.createElement('li'); x.className = 'ev-inline';
+      x.innerHTML = '<div class="ev-box"><button type="button" class="ev-x" aria-label="' + esc(t('ev.close')) + '">×</button>' + html + '</div>';
+      li.after(x); var b = li.querySelector('.det'); if (b) b.setAttribute('aria-expanded', 'true');
+      x.querySelector('.ev-x').addEventListener('click', closeInline);
+      li.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return true;
+    }
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.className = 'ev-dialog';
+      dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('.ev-x')) dlg.close(); });
+      document.body.appendChild(dlg);
+    }
+    if (!dlg.showModal) return false;
+    dlg.innerHTML = '<div class="ev-box"><button type="button" class="ev-x" aria-label="' + esc(t('ev.close')) + '">×</button>' + html + '</div>';
+    dlg.showModal();
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="event.html?e="]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    var id = a.dataset.ev || decodeURIComponent(a.getAttribute('href').split('e=')[1] || '');
+    if (!a.classList.contains('det') && window.matchMedia('(max-width: 700px)').matches) {
+      // "Prochain concert" on a phone: go to the dates and unfold that concert
+      e.preventDefault(); document.getElementById('dates').scrollIntoView(); openDetails(id, null); return;
+    }
+    if (openDetails(id, a.classList.contains('det') ? a : null)) e.preventDefault();
+  });
+
   function updatePast() {
     var open = tp.getAttribute('aria-expanded') === 'true';
     pw.hidden = !open;
