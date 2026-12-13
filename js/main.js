@@ -1,0 +1,143 @@
+(function () {
+  'use strict';
+  var I18N = window.GLITZ_I18N, CFG = window.GLITZ_CONFIG || {};
+  var LOCALES = { fr: 'fr-BE', en: 'en-GB', nl: 'nl-BE' };
+  var lang = 'fr', data = { dates: [], photos: [] };
+
+  // ---------- language ----------
+  function pickLang() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q && I18N[q]) return q;
+    try { var s = localStorage.getItem('glitz-lang'); if (s && I18N[s]) return s; } catch (e) {}
+    return 'fr';
+  }
+  function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.fr[key] || ''; }
+  function applyLang(l) {
+    lang = l; document.documentElement.lang = l;
+    try { localStorage.setItem('glitz-lang', l); } catch (e) {}
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = t(el.dataset.i18n); if (v) el.textContent = v; });
+    document.querySelectorAll('[data-i18n-label]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); });
+    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
+    document.querySelectorAll('.track').forEach(function (tr) { setState(tr, tr.classList.contains('playing')); });
+    var tp = document.getElementById('toggle-past');
+    tp.textContent = t(tp.getAttribute('aria-expanded') === 'true' ? 'dates.hidepast' : 'dates.showpast');
+    renderDates();
+  }
+  document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { applyLang(b.dataset.lang); }); });
+
+  // ---------- menu ----------
+  var burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', function () { var o = !menu.classList.contains('open'); menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); });
+  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+
+  // ---------- data ----------
+  function getJSON(url) { return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function loadLocal() {
+    return Promise.all([getJSON('data/dates.json'), getJSON('data/galerie.json')]).then(function (r) { return { dates: r[0], photos: r[1] }; });
+  }
+  function load() {
+    if (!CFG.dataUrl) return loadLocal();
+    return getJSON(CFG.dataUrl).then(function (d) {
+      if (!d || !Array.isArray(d.dates)) throw new Error('bad data');
+      if (!d.photos || !d.photos.length) return loadLocal().then(function (l) { d.photos = l.photos; return d; });
+      return d;
+    }).catch(function () { return loadLocal(); });
+  }
+
+  // ---------- dates ----------
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function parseDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+  function safeUrl(u) { return /^https:\/\//i.test(u || '') ? u : ''; }
+  function item(d) {
+    var dt = parseDate(d.date), loc = LOCALES[lang];
+    var day = dt.getDate(), mon = dt.toLocaleDateString(loc, { month: 'short' }).replace('.', ''), yr = dt.getFullYear();
+    var wd = dt.toLocaleDateString(loc, { weekday: 'long' });
+    var place = [d.lieu, d.adresse].filter(Boolean).join(' · ');
+    var url = safeUrl(d.billets);
+    return '<li><div class="dday"><b>' + day + '</b><span>' + esc(mon) + ' ' + yr + '</span></div>' +
+      '<div><div class="dtitle">' + esc(d.titre) + '</div><div class="dplace">' + esc(wd) + (d.heure ? ' · ' + esc(d.heure) : '') + (place ? ' · ' + esc(place) : '') + '</div></div>' +
+      (url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t('dates.tickets')) + '</a>' : '<span></span>') + '</li>';
+  }
+  function renderDates() {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var all = (data.dates || []).filter(function (d) { return parseDate(d.date); });
+    var up = all.filter(function (d) { return parseDate(d.date) >= today; }).sort(function (a, b) { return parseDate(a.date) - parseDate(b.date); });
+    var past = all.filter(function (d) { return parseDate(d.date) < today; }).sort(function (a, b) { return parseDate(b.date) - parseDate(a.date); }).slice(0, 10);
+    document.getElementById('upcoming').innerHTML = up.length ? up.map(item).join('') : '<li class="status">' + esc(t('dates.none')) + '</li>';
+    document.getElementById('past').innerHTML = past.map(item).join('');
+    document.getElementById('toggle-past').parentNode.hidden = !past.length;
+    var hn = document.getElementById('hero-next');
+    if (up.length) {
+      var n = up[0], dt = parseDate(n.date), url = safeUrl(n.billets);
+      hn.innerHTML = '<b><i class="ti ti-ticket" aria-hidden="true"></i> ' + esc(t('hero.next')) + '</b><small>' +
+        esc(dt.toLocaleDateString(LOCALES[lang], { day: 'numeric', month: 'long' })) + ' · ' + esc(n.lieu || n.titre) + '</small>';
+      hn.href = url || '#dates'; if (url) { hn.target = '_blank'; hn.rel = 'noopener'; } else { hn.removeAttribute('target'); }
+      hn.hidden = false;
+    } else hn.hidden = true;
+  }
+  var tp = document.getElementById('toggle-past'), pw = document.getElementById('past-wrap');
+  tp.addEventListener('click', function () { var o = pw.hidden; pw.hidden = !o; tp.setAttribute('aria-expanded', o); tp.textContent = t(o ? 'dates.hidepast' : 'dates.showpast'); });
+
+  // ---------- gallery ----------
+  var photos = [], cur = 0, lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img');
+  function renderGallery() {
+    photos = (data.photos || []).filter(function (p) { return p && p.src; });
+    document.getElementById('gallery-grid').innerHTML = photos.map(function (p, i) {
+      return '<button type="button" data-i="' + i + '"><img src="' + esc(p.thumb || p.src) + '" alt="' + esc(p.alt || 'GLITZ!') + '" loading="lazy" referrerpolicy="no-referrer"></button>';
+    }).join('');
+  }
+  function show(i) { cur = (i + photos.length) % photos.length; lbImg.src = photos[cur].src; lbImg.alt = photos[cur].alt || 'GLITZ!'; }
+  document.getElementById('gallery-grid').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; show(+b.dataset.i); lb.showModal(); });
+  document.getElementById('lb-prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function () { show(cur + 1); });
+  document.getElementById('lb-close').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+
+  // ---------- The Voice video (loads YouTube only on click) ----------
+  document.getElementById('play-voice').addEventListener('click', function () {
+    var box = this.parentNode;
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/z7DSsJFUxtA?autoplay=1" title="GLITZ! The Voice Belgique" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  });
+
+  // ---------- audio ----------
+  var audio = new Audio(); audio.preload = 'none'; var current = null;
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function setState(tr, playing) {
+    tr.classList.toggle('playing', playing);
+    var b = tr.querySelector('.play');
+    b.querySelector('i').className = 'ti ' + (playing ? 'ti-player-pause-filled' : 'ti-player-play-filled');
+    b.setAttribute('aria-label', t(playing ? 'listen.pause' : 'listen.play') + ' ' + b.dataset.name);
+  }
+  function reset(tr) { setState(tr, false); tr.querySelector('.bar span').style.width = '0'; tr.querySelector('.time').textContent = tr.dataset.dur; }
+  function start(tr) { if (current) reset(current); current = tr; audio.src = tr.dataset.src; audio.play(); setState(tr, true); }
+  function seek(tr, bar, x) {
+    var r = bar.getBoundingClientRect(), f = Math.min(1, Math.max(0, (x - r.left) / r.width));
+    bar.querySelector('span').style.width = (f * 100) + '%';
+    if (current !== tr) start(tr);
+    if (audio.duration) audio.currentTime = f * audio.duration;
+    else audio.addEventListener('loadedmetadata', function once() { audio.removeEventListener('loadedmetadata', once); audio.currentTime = f * audio.duration; });
+  }
+  document.querySelectorAll('.track').forEach(function (tr) {
+    tr.querySelector('.play').addEventListener('click', function () {
+      if (current === tr) { if (audio.paused) { audio.play(); setState(tr, true); } else { audio.pause(); setState(tr, false); } return; }
+      start(tr);
+    });
+    var bar = tr.querySelector('.bar'), drag = false;
+    bar.addEventListener('pointerdown', function (e) { drag = true; bar.setPointerCapture(e.pointerId); seek(tr, bar, e.clientX); });
+    bar.addEventListener('pointermove', function (e) { if (drag) seek(tr, bar, e.clientX); });
+    bar.addEventListener('pointerup', function () { drag = false; });
+    bar.addEventListener('pointercancel', function () { drag = false; });
+  });
+  audio.addEventListener('timeupdate', function () {
+    if (!current || !audio.duration) return;
+    current.querySelector('.bar span').style.width = (audio.currentTime / audio.duration * 100) + '%';
+    current.querySelector('.time').textContent = fmt(audio.duration - audio.currentTime);
+  });
+  audio.addEventListener('ended', function () { if (current) reset(current); current = null; });
+
+  // ---------- start ----------
+  document.getElementById('year').textContent = new Date().getFullYear();
+  applyLang(pickLang());
+  load().then(function (d) { data = d; renderDates(); renderGallery(); });
+})();

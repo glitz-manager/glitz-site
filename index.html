@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLITZ! · Pop a cappella · 8 voix, 0 instrument</title>
+<meta name="description" content="GLITZ!, groupe pop a cappella féminin de 8 voix (Brabant wallon). 4 buzz à The Voice Belgique. Concerts, extraits, vidéos et booking.">
+<link rel="canonical" href="https://glitz.be/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GLITZ! · Pop a cappella">
+<meta property="og:description" content="8 voix, 0 instrument, 100 % émotions. 4 buzz à The Voice Belgique.">
+<meta property="og:image" content="https://glitz.be/img/groupe.jpg">
+<meta property="og:url" content="https://glitz.be/">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MusicGroup","name":"GLITZ!","url":"https://glitz.be/","genre":"Pop a cappella","image":"https://glitz.be/img/groupe.jpg",
+ "sameAs":["https://www.instagram.com/glitz.girlsband/","https://www.facebook.com/profile.php?id=61554947257748","https://www.tiktok.com/@glitz37","https://www.youtube.com/@Glitz-groupe_pop_a_cappella"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.jpg" alt="" width="36" height="36">GLITZ!</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+    <nav class="menu" id="menu" aria-label="Menu">
+      <a href="#about" data-i18n="nav.about">À propos</a>
+      <a href="#dates" data-i18n="nav.dates">Dates</a>
+      <a href="#listen" data-i18n="nav.listen">Écouter</a>
+      <a href="#voice" data-i18n="nav.voice">The Voice</a>
+      <a href="#singers" data-i18n="nav.singers">Chanteuses</a>
+      <a href="#gallery" data-i18n="nav.gallery">Galerie</a>
+      <a href="#booking" data-i18n="nav.booking">Booking</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Langue / Language / Taal">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div>
+    <img class="logo" src="img/logo.jpg" alt="Logo GLITZ!" width="130" height="130">
+    <h1>GLITZ!</h1>
+    <p class="tag" data-i18n="hero.tag">Pop a cappella</p>
+    <p class="sub" data-i18n="hero.sub">8 voix, 0 instrument, 100 % émotions</p>
+    <div class="ctas">
+      <a class="btn main next" id="hero-next" href="#dates" hidden></a>
+      <a class="btn" href="#dates"><i class="ti ti-calendar" aria-hidden="true"></i><span data-i18n="hero.dates">Toutes nos dates</span></a>
+      <a class="btn" href="#booking"><i class="ti ti-microphone" aria-hidden="true"></i><span data-i18n="hero.booking">Programmateurs</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2 data-i18n="about.title">À propos</h2>
+    <p data-i18n="about.p1"></p>
+    <p data-i18n="about.p2"></p>
+    <div class="facts">
+      <div class="fact"><b>8</b><span data-i18n="fact.voices">voix</span></div>
+      <div class="fact"><b>0</b><span data-i18n="fact.instruments">instrument</span></div>
+      <div class="fact"><b>4</b><span data-i18n="fact.buzz">buzz à The Voice Belgique</span></div>
+      <div class="fact"><b>2</b><span data-i18n="fact.soldout">concerts complets à la Ferme du Biéreau</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dates" id="dates">
+  <div class="wrap">
+    <h2 data-i18n="dates.title">Dates</h2>
+    <p class="lead" data-i18n="dates.lead">Venez nous écouter en live.</p>
+    <h3 data-i18n="dates.upcoming">Prochaines dates</h3>
+    <ul class="dlist" id="upcoming"><li class="status">…</li></ul>
+    <div class="more"><button class="btn" type="button" id="toggle-past" aria-expanded="false" aria-controls="past-wrap" data-i18n="dates.showpast">Voir les dates passées</button></div>
+    <div id="past-wrap" hidden>
+      <h3 data-i18n="dates.past">Dates récentes</h3>
+      <ul class="dlist past" id="past"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="listen" id="listen">
+  <div class="wrap">
+    <h2 data-i18n="listen.title">Écouter</h2>
+    <p class="lead" data-i18n="listen.lead"></p>
+    <div class="tracks">
+      <div class="track" data-src="liens/audio/unstoppable.mp3" data-dur="0:45"><button class="play" type="button" data-name="Unstoppable"><i class="ti ti-player-play-filled" aria-hidden="true"></i></button><div class="info"><p class="t-title">Unstoppable</p><p class="t-meta"><span data-i18n="listen.cover">reprise de</span> Sia</p><div class="bar"><span></span></div></div><span class="time">0:45</span></div>
+      <div class="track" data-src="liens/audio/believer.mp3" data-dur="1:12"><button class="play" type="button" data-name="Believer"><i class="ti ti-player-play-filled" aria-hidden="true"></i></button><div class="info"><p class="t-title">Believer</p><p class="t-meta"><span data-i18n="listen.cover">reprise de</span> Imagine Dragons</p><div class="bar"><span></span></div></div><span class="time">1:12</span></div>
+      <div class="track" data-src="liens/audio/roar.mp3" data-dur="1:06"><button class="play" type="button" data-name="Roar"><i class="ti ti-player-play-filled" aria-hidden="true"></i></button><div class="info"><p class="t-title">Roar</p><p class="t-meta"><span data-i18n="listen.cover">reprise de</span> Katy Perry</p><div class="bar"><span></span></div></div><span class="time">1:06</span></div>
+      <div class="track" data-src="liens/audio/savage-daughter.mp3" data-dur="1:11"><button class="play" type="button" data-name="Savage Daughter"><i class="ti ti-player-play-filled" aria-hidden="true"></i></button><div class="info"><p class="t-title">Savage Daughter</p><p class="t-meta"><span data-i18n="listen.cover">reprise de</span> Sarah Hester Ross</p><div class="bar"><span></span></div></div><span class="time">1:11</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="voice" id="voice">
+  <div class="wrap">
+    <h2 data-i18n="voice.title">The Voice</h2>
+    <div class="voice-grid">
+      <div class="video" style="background-image:url('img/voice.jpg')">
+        <button type="button" id="play-voice"><i class="ti ti-player-play-filled" aria-hidden="true"></i><span data-i18n="voice.play">Voir notre blind</span><small data-i18n="voice.consent">La vidéo est hébergée par YouTube.</small></button>
+      </div>
+      <div>
+        <h3 data-i18n="voice.h">GLITZ! 4 buzz à The Voice !</h3>
+        <p data-i18n="voice.p1"></p>
+        <p data-i18n="voice.p2"></p>
+        <p class="t-meta" data-i18n="voice.credit">Crédits : The Voice RTBF</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="singers">
+  <div class="wrap">
+    <h2 data-i18n="singers.title">Chanteuses</h2>
+    <p class="lead" data-i18n="singers.lead"></p>
+    <div class="singers">
+      <div class="singer"><img src="img/chanteuses/virginie.jpg" alt="Virginie Bénit" width="200" height="200" loading="lazy"><b>Virginie Bénit</b><span data-i18n="role.founder">Créatrice du projet</span></div>
+      <div class="singer"><img src="img/chanteuses/sophie.jpg" alt="Sophie Voortmans" width="200" height="200" loading="lazy"><b>Sophie Voortmans</b><span data-i18n="role.alto">Alto</span></div>
+      <div class="singer"><img src="img/chanteuses/joanna.jpg" alt="Joanna Gawęda" width="200" height="200" loading="lazy"><b>Joanna Gawęda</b><span data-i18n="role.alto">Alto</span></div>
+      <div class="singer"><img src="img/chanteuses/melanie.jpg" alt="Mélanie Cebrian" width="200" height="200" loading="lazy"><b>Mélanie Cebrian</b><span data-i18n="role.altomezzo">Alto / Mezzo</span></div>
+      <div class="singer"><img src="img/chanteuses/cathleen.jpg" alt="Cathleen Krüger" width="200" height="200" loading="lazy"><b>Cathleen Krüger</b><span data-i18n="role.mezzo">Mezzo</span></div>
+      <div class="singer"><img src="img/chanteuses/johanne.jpg" alt="Johanne Garny" width="200" height="200" loading="lazy"><b>Johanne Garny</b><span data-i18n="role.mezzo">Mezzo</span></div>
+      <div class="singer"><img src="img/chanteuses/julie.jpg" alt="Julie Rosbach" width="200" height="200" loading="lazy"><b>Julie Rosbach</b><span data-i18n="role.soprano">Soprane</span></div>
+      <div class="singer"><img src="img/chanteuses/barbara.jpg" alt="Barbara Laurent" width="200" height="200" loading="lazy"><b>Barbara Laurent</b><span data-i18n="role.soprano">Soprane</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2 data-i18n="gallery.title">Galerie</h2>
+    <div class="gallery" id="gallery-grid"></div>
+  </div>
+  <dialog class="lightbox" id="lightbox">
+    <img id="lb-img" alt="">
+    <div class="lb-bar">
+      <button type="button" id="lb-prev" data-i18n-label="gallery.prev"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+      <button type="button" id="lb-close" data-i18n-label="gallery.close"><i class="ti ti-x" aria-hidden="true"></i></button>
+      <button type="button" id="lb-next" data-i18n-label="gallery.next"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+    </div>
+  </dialog>
+</section>
+
+<section class="booking" id="booking">
+  <div class="wrap">
+    <h2 data-i18n="booking.title">Booking & contact</h2>
+    <div class="cols">
+      <div class="card"><h3 data-i18n="booking.pro.h">Programmateurs</h3><p data-i18n="booking.pro.p"></p><a class="btn main" href="mailto:manager@glitz.be?subject=Booking%20GLITZ!"><i class="ti ti-mail" aria-hidden="true"></i><span data-i18n="booking.pro.btn">Contacter le management</span></a></div>
+      <div class="card"><h3 data-i18n="booking.pub.h">Public & presse</h3><p data-i18n="booking.pub.p"></p><a class="btn" href="mailto:glitz.girlsband@gmail.com"><i class="ti ti-mail" aria-hidden="true"></i><span data-i18n="booking.pub.btn">Écrire à GLITZ!</span></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bottom">
+  <div class="socials">
+    <a href="https://www.instagram.com/glitz.girlsband/" aria-label="Instagram" target="_blank" rel="noopener"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
+    <a href="https://www.facebook.com/profile.php?id=61554947257748" aria-label="Facebook" target="_blank" rel="noopener"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
+    <a href="https://www.tiktok.com/@glitz37" aria-label="TikTok" target="_blank" rel="noopener"><i class="ti ti-brand-tiktok" aria-hidden="true"></i></a>
+    <a href="https://www.youtube.com/@Glitz-groupe_pop_a_cappella" aria-label="YouTube" target="_blank" rel="noopener"><i class="ti ti-brand-youtube" aria-hidden="true"></i></a>
+  </div>
+  <p><a href="liens/" data-i18n="footer.links">Tous nos liens</a></p>
+  <p>© <span id="year">2026</span> GLITZ! · <span data-i18n="footer.rights">Tous droits réservés</span></p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

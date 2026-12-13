@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLITZ! · Pop a cappella</title>
+<meta name="description" content="8 voix, 0 instrument, 100 % émotions. Concerts, vidéos et booking de GLITZ!, groupe pop a cappella féminin.">
+<meta property="og:title" content="GLITZ! · Pop a cappella">
+<meta property="og:description" content="8 voix, 0 instrument, 100 % émotions. 4 buzz à The Voice Belgique.">
+<meta property="og:image" content="https://glitz.be/liens/glitz-groupe.jpg">
+<meta property="og:url" content="https://glitz.be/liens/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="glitz-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  :root { --gold: #c9a24a; --gold-text: #d8b45c; --black: #0b0b0b; --text: #e8e2d0; --muted: #8a8270; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--black); color: var(--text); font-family: Lato, system-ui, sans-serif; }
+  main { max-width: 420px; margin: 0 auto; padding: 36px 16px 32px; text-align: center; }
+  .logo { width: 120px; height: 120px; border-radius: 50%; display: block; margin: 0 auto 14px; }
+  .tagline { font-family: Cinzel, serif; font-size: 15px; color: var(--gold-text); margin: 0 0 6px; }
+  .bio { font-size: 13.5px; line-height: 1.5; margin: 0 0 24px; }
+  .links { display: flex; flex-direction: column; gap: 12px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--gold); color: var(--gold-text); text-decoration: none; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .15s, color .15s; }
+  .btn i { font-size: 19px; flex: none; }
+  .btn:hover, .btn:focus-visible { background: var(--gold); color: var(--black); outline: none; }
+  .btn.main { background: var(--gold); color: var(--black); font-weight: 700; }
+  .btn.main:hover, .btn.main:focus-visible { background: var(--gold-text); }
+  .btn.main { height: 60px; }
+  .btn .two { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .btn .two small { font-size: 12.5px; font-weight: 400; }
+  .socials { display: flex; justify-content: center; gap: 22px; margin: 0 0 22px; }
+  button.btn { width: 100%; background: none; font: inherit; font-size: 14.5px; cursor: pointer; }
+  .btn .chev { font-size: 17px; transition: transform .25s; }
+  .btn[aria-expanded="true"] { background: var(--gold); color: var(--black); }
+  .btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; margin-top: -12px; }
+  .drawer.open { grid-template-rows: 1fr; }
+  .drawer > div { overflow: hidden; min-height: 0; }
+  .socials a { color: var(--gold); font-size: 25px; line-height: 1; text-decoration: none; }
+  .socials a:hover, .socials a:focus-visible { color: var(--gold-text); outline: none; }
+  .photo { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; border: 1px solid #3a3222; display: block; margin: 30px 0 0; }
+  .listen { padding: 12px 0 0; text-align: left; }
+  .listen .sub { font-size: 12px; color: var(--muted); text-align: center; margin: 0 0 10px; }
+  .track { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #3a3222; border-radius: 12px; margin: 0 0 8px; }
+  .track.playing { border-color: var(--gold); }
+  .play { flex: none; width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--gold); color: var(--black); font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+  .play:hover, .play:focus-visible { background: var(--gold-text); outline: 2px solid var(--gold-text); outline-offset: 2px; }
+  .info { flex: 1; min-width: 0; }
+  .t-title { font-size: 14px; font-weight: 700; color: var(--text); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-meta { font-size: 11.5px; color: var(--muted); margin: 1px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar { height: 4px; background: #2a2418; border-radius: 2px; cursor: pointer; position: relative; touch-action: none; }
+  .bar::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
+  .bar span { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--gold); border-radius: 2px; pointer-events: none; }
+  .track.playing .bar span::after { content: ""; position: absolute; right: -6px; top: -4px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold-text); }
+  .time { flex: none; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; width: 34px; text-align: right; }
+  footer { margin-top: 16px; font-size: 12px; }
+  footer a { color: var(--muted); text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <a href="https://glitz.be"><img class="logo" src="glitz-logo.jpg" alt="GLITZ! — site glitz.be" width="120" height="120"></a>
+  <p class="tagline">Pop a cappella</p>
+  <p class="bio">8 voix, 0 instrument, 100 % émotions<br>4 buzz à The Voice Belgique</p>
+
+  <div class="socials">
+    <a href="https://www.instagram.com/glitz.girlsband/" aria-label="Instagram" target="_blank" rel="noopener"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
+    <a href="https://www.facebook.com/profile.php?id=61554947257748" aria-label="Facebook" target="_blank" rel="noopener"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
+    <a href="https://www.tiktok.com/@glitz37" aria-label="TikTok" target="_blank" rel="noopener"><i class="ti ti-brand-tiktok" aria-hidden="true"></i></a>
+    <a href="https://www.youtube.com/@Glitz-groupe_pop_a_cappella" aria-label="YouTube" target="_blank" rel="noopener"><i class="ti ti-brand-youtube" aria-hidden="true"></i></a>
+    <a href="mailto:glitz.girlsband@gmail.com" aria-label="E-mail"><i class="ti ti-mail" aria-hidden="true"></i></a>
+  </div>
+
+  <nav class="links" aria-label="Liens GLITZ!">
+    <a class="btn main" href="../#dates"><i class="ti ti-ticket" aria-hidden="true"></i><span class="two"><b>Venez à notre prochain concert</b><small>31 janvier · Église de Mellery</small></span></a>
+    <a class="btn" href="https://www.youtube.com/watch?v=z7DSsJFUxtA" target="_blank" rel="noopener"><i class="ti ti-device-tv" aria-hidden="true"></i>Revivez notre blind à The Voice</a>
+    <a class="btn" href="../#dates"><i class="ti ti-calendar" aria-hidden="true"></i>Découvrez toutes nos dates</a>
+    <a class="btn" href="https://www.youtube.com/@Glitz-groupe_pop_a_cappella" target="_blank" rel="noopener"><i class="ti ti-brand-youtube" aria-hidden="true"></i>Regardez nos vidéos YouTube</a>
+    <a class="btn" href="mailto:manager@glitz.be?subject=Booking%20GLITZ!"><i class="ti ti-microphone" aria-hidden="true"></i>Programmateurs : contactez-nous</a>
+    <button class="btn" type="button" id="listen-btn" aria-expanded="false" aria-controls="listen-drawer"><i class="ti ti-headphones" aria-hidden="true"></i>Écoutez GLITZ! en live<i class="ti ti-chevron-down chev" aria-hidden="true"></i></button>
+    <div class="drawer" id="listen-drawer" inert><div>
+  <section class="listen" aria-label="Extraits live">
+    <p class="sub">Extraits du concert au CC des Roches, Rochefort, octobre 2026</p>
+    <div class="track" data-src="audio/unstoppable.mp3" data-dur="0:45">
+      <button class="play" type="button" aria-label="Écouter Unstoppable"><i class="ti ti-player-play-filled" aria-hidden="true"></i></button>
+      <div class="info"><p class="t-title">Unstoppable</p><p class="t-meta">reprise de Sia</p><div class="bar"><span></span></div></div>
+      <span class="time">0:45</span>
+    </div>
+    <div class="track" data-src="audio/believer.mp3" data-dur="1:12">
+      <button class="play" type="button" aria-label="Écouter Believer"><i class="ti ti-player-play-filled" aria-hidden="true"></i></button>
+      <div class="info"><p class="t-title">Believer</p><p class="t-meta">reprise d'Imagine Dragons</p><div class="bar"><span></span></div></div>
+      <span class="time">1:12</span>
+    </div>
+    <div class="track" data-src="audio/roar.mp3" data-dur="1:06">
+      <button class="play" type="button" aria-label="Écouter Roar"><i class="ti ti-player-play-filled" aria-hidden="true"></i></button>
+      <div class="info"><p class="t-title">Roar</p><p class="t-meta">reprise de Katy Perry</p><div class="bar"><span></span></div></div>
+      <span class="time">1:06</span>
+    </div>
+    <div class="track" data-src="audio/savage-daughter.mp3" data-dur="1:11">
+      <button class="play" type="button" aria-label="Écouter Savage Daughter"><i class="ti ti-player-play-filled" aria-hidden="true"></i></button>
+      <div class="info"><p class="t-title">Savage Daughter</p><p class="t-meta">reprise de Sarah Hester Ross</p><div class="bar"><span></span></div></div>
+      <span class="time">1:11</span>
+    </div>
+  </section>
+    </div></div>
+  </nav>
+
+  <a href="https://glitz.be"><img class="photo" src="glitz-groupe.jpg" alt="Les 8 chanteuses de GLITZ! — site glitz.be" width="1000" height="666" loading="lazy"></a>
+</main>
+<script>
+(function () {
+  var audio = new Audio(); audio.preload = 'none';
+  var current = null;
+  var lb = document.getElementById('listen-btn'), drawer = document.getElementById('listen-drawer');
+  lb.addEventListener('click', function () {
+    var open = lb.getAttribute('aria-expanded') !== 'true';
+    lb.setAttribute('aria-expanded', open);
+    drawer.classList.toggle('open', open);
+    drawer.inert = !open;
+    if (!open && current) { audio.pause(); reset(current); current = null; }
+  });
+  var fmt = function (s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+  function setState(track, playing) {
+    track.classList.toggle('playing', playing);
+    var btn = track.querySelector('.play'), name = track.querySelector('.t-title').textContent;
+    btn.querySelector('i').className = 'ti ' + (playing ? 'ti-player-pause-filled' : 'ti-player-play-filled');
+    btn.setAttribute('aria-label', (playing ? 'Pause ' : 'Écouter ') + name);
+  }
+  function reset(track) {
+    setState(track, false);
+    track.querySelector('.bar span').style.width = '0';
+    track.querySelector('.time').textContent = track.dataset.dur;
+  }
+  function start(track) {
+    if (current) reset(current);
+    current = track; audio.src = track.dataset.src; audio.play(); setState(track, true);
+  }
+  function seek(track, bar, x) {
+    var r = bar.getBoundingClientRect(), f = Math.min(1, Math.max(0, (x - r.left) / r.width));
+    bar.querySelector('span').style.width = (f * 100) + '%';
+    if (current !== track) start(track);
+    if (audio.duration) audio.currentTime = f * audio.duration;
+    else audio.addEventListener('loadedmetadata', function once() { audio.removeEventListener('loadedmetadata', once); audio.currentTime = f * audio.duration; });
+  }
+  document.querySelectorAll('.track').forEach(function (track) {
+    track.querySelector('.play').addEventListener('click', function () {
+      if (current === track) {
+        if (audio.paused) { audio.play(); setState(track, true); } else { audio.pause(); setState(track, false); }
+        return;
+      }
+      start(track);
+    });
+    var bar = track.querySelector('.bar'), dragging = false;
+    bar.addEventListener('pointerdown', function (e) { dragging = true; bar.setPointerCapture(e.pointerId); seek(track, bar, e.clientX); });
+    bar.addEventListener('pointermove', function (e) { if (dragging) seek(track, bar, e.clientX); });
+    bar.addEventListener('pointerup', function () { dragging = false; });
+    bar.addEventListener('pointercancel', function () { dragging = false; });
+  });
+  audio.addEventListener('timeupdate', function () {
+    if (!current || !audio.duration) return;
+    current.querySelector('.bar span').style.width = (audio.currentTime / audio.duration * 100) + '%';
+    current.querySelector('.time').textContent = fmt(audio.duration - audio.currentTime);
+  });
+  audio.addEventListener('ended', function () { if (current) reset(current); current = null; });
+})();
+</script>
+</body>
+</html>
