@@ -1,6 +1,7 @@
 // Texts of the site. French is the reference; EN and NL are translations to proofread.
 window.GLITZ_I18N = {
   fr: {
+    "liens.title":"En un clic","liens.voice":"Revivez notre blind à The Voice","liens.dates":"Découvrez toutes nos dates","liens.listen":"Écoutez GLITZ! en live","liens.youtube":"Regardez nos vidéos YouTube","liens.pro":"Programmateurs : contactez-nous","nav.liens":"Liens",
     "nav.about":"À propos","nav.dates":"Dates","nav.listen":"Écouter","nav.voice":"The Voice","nav.singers":"Chanteuses","nav.gallery":"Galerie","nav.booking":"Booking",
     "hero.tag":"Pop a cappella","hero.sub":"8 voix, 0 instrument, 100 % émotions","hero.next":"Prochain concert","hero.tickets":"Réserver","hero.dates":"Toutes nos dates","hero.booking":"Programmateurs",
     "about.title":"À propos",
@@ -22,6 +23,7 @@ window.GLITZ_I18N = {
     "footer.links":"Tous nos liens","footer.rights":"Tous droits réservés"
   },
   en: {
+    "liens.title":"In one click","liens.voice":"Watch our blind audition on The Voice","liens.dates":"See all our dates","liens.listen":"Listen to GLITZ! live","liens.youtube":"Watch our YouTube videos","liens.pro":"Promoters: contact us","nav.liens":"Links",
     "nav.about":"About","nav.dates":"Dates","nav.listen":"Listen","nav.voice":"The Voice","nav.singers":"Singers","nav.gallery":"Gallery","nav.booking":"Booking",
     "hero.tag":"Pop a cappella","hero.sub":"8 voices, 0 instruments, 100% emotion","hero.next":"Next concert","hero.tickets":"Tickets","hero.dates":"All our dates","hero.booking":"For promoters",
     "about.title":"About",
@@ -43,6 +45,7 @@ window.GLITZ_I18N = {
     "footer.links":"All our links","footer.rights":"All rights reserved"
   },
   nl: {
+    "liens.title":"In één klik","liens.voice":"Bekijk onze blind audition bij The Voice","liens.dates":"Bekijk al onze data","liens.listen":"Luister live naar GLITZ!","liens.youtube":"Bekijk onze YouTube-video’s","liens.pro":"Programmatoren: contacteer ons","nav.liens":"Links",
     "nav.about":"Over ons","nav.dates":"Data","nav.listen":"Luisteren","nav.voice":"The Voice","nav.singers":"Zangeressen","nav.gallery":"Galerij","nav.booking":"Booking",
     "hero.tag":"Pop a cappella","hero.sub":"8 stemmen, 0 instrumenten, 100 % emotie","hero.next":"Volgend concert","hero.tickets":"Tickets","hero.dates":"Al onze data","hero.booking":"Voor programmatoren",
     "about.title":"Over ons",

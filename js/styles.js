@@ -8,16 +8,20 @@
     { key: 'accueil', label: 'Accueil', el: '#top', opts: [
       { name: 'Logo à paillettes sur fond noir', s123: true, set: { v: 'banner' } },
       { name: 'Photo de groupe + logo rond', set: {} },
-      { name: 'Photo noir et blanc (escalier) + logo rond', set: { v: 'stairs' } } ] },
+      { name: 'Photo sur scène (lumière bleue) + logo rond', set: { v: 'stage' } } ] },
+    { key: 'liens', label: 'En un clic (les liens de glitz.be/liens)', isNew: true, el: '#liens', opts: [
+      { name: 'Sous l’accueil, fond noir', set: { theme: 'black' } },
+      { name: 'Sous l’accueil, fond doré', set: { theme: 'gold' } },
+      { name: 'En bas de page, avant le contact', set: { theme: 'black', pos: 'bottom' } } ] },
     { key: 'apropos', label: 'À propos', el: '#about', opts: [
-      { name: 'Fond noir + grande photo', s123: true, set: { theme: 'black', v: 'photo' } },
+      { name: 'Fond noir + grande photo (sur scène, rideau rouge)', s123: true, set: { theme: 'black', v: 'photo' } },
       { name: 'Fond noir + chiffres clés', set: { theme: 'black' } },
       { name: 'Fond doré + chiffres clés', set: { theme: 'gold' } } ] },
     { key: 'dates', label: 'Dates', el: '#dates', opts: [
       { name: 'Fond doré, en tableau', s123: true, set: { theme: 'gold', v: 'table' } },
       { name: 'Fond noir, avec calendrier', set: { theme: 'black' } },
       { name: 'Fond doré, avec calendrier', set: { theme: 'gold' } } ] },
-    { key: 'ecouter', label: 'Écouter (extraits live)', el: '#listen', opts: [
+    { key: 'ecouter', label: 'Écouter (extraits live)', isNew: true, el: '#listen', opts: [
       { name: 'Fond noir', set: { theme: 'black' } },
       { name: 'Fond doré', set: { theme: 'gold' } },
       { name: 'Fond blanc', set: { theme: 'white' } } ] },
@@ -40,7 +44,7 @@
       { name: 'Cinzel + Lato', set: {} } ] }
   ];
   var LET = 'abc';
-  var DEFAULTS = 'bbbbabbbbb'; // look of version 1
+  var DEFAULTS = 'bbabbabbbbb'; // look of version 1
 
   function fromCode(code) {
     var c = {}; BLOCKS.forEach(function (b, i) { var l = (code || '')[i], k = LET.indexOf(l); c[b.key] = k >= 0 && k < b.opts.length ? k : LET.indexOf(DEFAULTS[i]); }); return c;
@@ -50,14 +54,18 @@
     BLOCKS.forEach(function (b) {
       var el = document.querySelector(b.el); if (!el) return;
       ['theme', 'v', 'buttons', 'font'].forEach(function (a) { delete el.dataset[a]; });
-      var set = b.opts[c[b.key]].set; Object.keys(set).forEach(function (a) { el.dataset[a] = set[a]; });
+      var set = b.opts[c[b.key]].set; Object.keys(set).forEach(function (a) { if (a !== 'pos') el.dataset[a] = set[a]; });
+      if (b.key === 'liens') {
+        var anchor = set.pos === 'bottom' ? document.getElementById('booking') : document.getElementById('about');
+        if (anchor && el.nextElementSibling !== anchor) anchor.parentNode.insertBefore(el, anchor);
+      }
     });
   }
 
   var q = new URLSearchParams(location.search);
   var picking = q.has('choix');
   var saved = null; try { saved = localStorage.getItem('glitz-styles'); } catch (e) {}
-  var code = (picking && /^[abc]{10}$/.test(q.get('choix') || '')) ? q.get('choix')
+  var code = (picking && new RegExp('^[abc]{' + BLOCKS.length + '}$').test(q.get('choix') || '')) ? q.get('choix')
            : (picking && saved) ? saved
            : ((window.GLITZ_CONFIG || {}).styles || DEFAULTS);
   var choice = fromCode(code);
@@ -71,7 +79,7 @@
   panel.className = 'picker'; panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Choisir le style');
   var html = '<h3>Choisissez un style par bloc</h3><p>Cliquez sur une option : la page change tout de suite. « SITE123 » = comme le site actuel. Quand vous avez fini, envoyez vos choix.</p>';
   BLOCKS.forEach(function (b, i) {
-    html += '<div class="row"><b>' + (i + 1) + '. ' + b.label + '</b><div class="opts">' + b.opts.map(function (o, k) {
+    html += '<div class="row"><b>' + (i + 1) + '. ' + b.label + (b.isNew ? ' <small style="font-weight:400;color:#2a7a2a">· nouveau, n’existait pas sur SITE123</small>' : '') + '</b><div class="opts">' + b.opts.map(function (o, k) {
       return '<button type="button" data-b="' + b.key + '" data-k="' + k + '">' + LET[k].toUpperCase() + '. ' + o.name + (o.s123 ? '<small>comme SITE123</small>' : '') + '</button>';
     }).join('') + '</div></div>';
   });

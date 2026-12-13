@@ -27,7 +27,7 @@
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/logo.jpg" alt="" width="36" height="36">GLITZ!</a>
+    <a class="brand" href="#top"><img src="img/logo.jpg" alt="GLITZ! · accueil" width="60" height="60"></a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
     <nav class="menu" id="menu" aria-label="Menu">
       <a href="#about" data-i18n="nav.about">À propos</a>
@@ -51,7 +51,7 @@
   <div>
     <img class="hero-banner" src="img/banniere.jpg" alt="GLITZ! · 8 voix, 0 instrument, 100 % émotions" width="1263" height="597">
     <img class="logo" src="img/logo.jpg" alt="Logo GLITZ!" width="130" height="130">
-    <h1>GLITZ!</h1>
+    <h1 class="sr-only">GLITZ!</h1>
     <p class="tag" data-i18n="hero.tag">Pop a cappella</p>
     <p class="sub" data-i18n="hero.sub">8 voix, 0 instrument, 100 % émotions</p>
     <div class="ctas">
@@ -62,17 +62,37 @@
   </div>
 </section>
 
+<section class="liens" id="liens">
+  <div class="wrap">
+    <h2 data-i18n="liens.title">En un clic</h2>
+    <div class="socials">
+      <a href="https://www.instagram.com/glitz.girlsband/" aria-label="Instagram" target="_blank" rel="noopener"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=61554947257748" aria-label="Facebook" target="_blank" rel="noopener"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
+      <a href="https://www.tiktok.com/@glitz37" aria-label="TikTok" target="_blank" rel="noopener"><i class="ti ti-brand-tiktok" aria-hidden="true"></i></a>
+      <a href="https://www.youtube.com/@Glitz-groupe_pop_a_cappella" aria-label="YouTube" target="_blank" rel="noopener"><i class="ti ti-brand-youtube" aria-hidden="true"></i></a>
+      <a href="mailto:glitz.girlsband@gmail.com" aria-label="E-mail"><i class="ti ti-mail" aria-hidden="true"></i></a>
+    </div>
+    <nav class="linklist" aria-label="Liens GLITZ!">
+      <a class="btn main next" id="liens-next" href="#dates" hidden></a>
+      <a class="btn" href="https://www.youtube.com/watch?v=z7DSsJFUxtA" target="_blank" rel="noopener"><i class="ti ti-device-tv" aria-hidden="true"></i><span data-i18n="liens.voice">Revivez notre blind à The Voice</span></a>
+      <a class="btn" href="#dates"><i class="ti ti-calendar" aria-hidden="true"></i><span data-i18n="liens.dates">Découvrez toutes nos dates</span></a>
+      <a class="btn" href="#listen"><i class="ti ti-headphones" aria-hidden="true"></i><span data-i18n="liens.listen">Écoutez GLITZ! en live</span></a>
+      <a class="btn" href="https://www.youtube.com/@Glitz-groupe_pop_a_cappella" target="_blank" rel="noopener"><i class="ti ti-brand-youtube" aria-hidden="true"></i><span data-i18n="liens.youtube">Regardez nos vidéos YouTube</span></a>
+      <a class="btn" href="mailto:manager@glitz.be?subject=Booking%20GLITZ!"><i class="ti ti-microphone" aria-hidden="true"></i><span data-i18n="liens.pro">Programmateurs : contactez-nous</span></a>
+    </nav>
+  </div>
+</section>
+
 <section class="about" id="about">
   <div class="wrap">
     <h2 data-i18n="about.title">À propos</h2>
-    <img class="about-photo" src="img/photo-escalier.jpg" alt="Les 8 chanteuses de GLITZ!" width="1600" height="1066" loading="lazy">
+    <img class="about-photo" src="img/apropos.jpg" alt="Les 8 chanteuses de GLITZ! sur scène" width="1600" height="1096" loading="lazy">
     <p data-i18n="about.p1"></p>
     <p data-i18n="about.p2"></p>
     <div class="facts">
       <div class="fact"><b>8</b><span data-i18n="fact.voices">voix</span></div>
       <div class="fact"><b>0</b><span data-i18n="fact.instruments">instrument</span></div>
       <div class="fact"><b>4</b><span data-i18n="fact.buzz">buzz à The Voice Belgique</span></div>
-      <div class="fact"><b>2</b><span data-i18n="fact.soldout">concerts complets à la Ferme du Biéreau</span></div>
     </div>
   </div>
 </section>
@@ -171,7 +191,7 @@
     <a href="https://www.tiktok.com/@glitz37" aria-label="TikTok" target="_blank" rel="noopener"><i class="ti ti-brand-tiktok" aria-hidden="true"></i></a>
     <a href="https://www.youtube.com/@Glitz-groupe_pop_a_cappella" aria-label="YouTube" target="_blank" rel="noopener"><i class="ti ti-brand-youtube" aria-hidden="true"></i></a>
   </div>
-  <p><a href="liens/" data-i18n="footer.links">Tous nos liens</a></p>
+  <p><a href="#liens" data-i18n="footer.links">Tous nos liens</a></p>
   <p>© <span id="year">2026</span> GLITZ! · <span data-i18n="footer.rights">Tous droits réservés</span></p>
 </footer>
 

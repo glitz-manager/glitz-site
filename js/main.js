@@ -61,19 +61,22 @@
   function renderDates() {
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var all = (data.dates || []).filter(function (d) { return parseDate(d.date); });
-    var up = all.filter(function (d) { return parseDate(d.date) >= today; }).sort(function (a, b) { return parseDate(a.date) - parseDate(b.date); });
+    // a concert counts as upcoming only from the day after today: on the day itself it moves to "recent"
+    var up = all.filter(function (d) { return parseDate(d.date) > today; }).sort(function (a, b) { return parseDate(a.date) - parseDate(b.date); });
     var past = all.filter(function (d) { return parseDate(d.date) < today; }).sort(function (a, b) { return parseDate(b.date) - parseDate(a.date); }).slice(0, 10);
     document.getElementById('upcoming').innerHTML = up.length ? up.map(item).join('') : '<li class="status">' + esc(t('dates.none')) + '</li>';
     document.getElementById('past').innerHTML = past.map(item).join('');
     document.getElementById('toggle-past').parentNode.hidden = !past.length;
-    var hn = document.getElementById('hero-next');
-    if (up.length) {
-      var n = up[0], dt = parseDate(n.date), url = safeUrl(n.billets);
-      hn.innerHTML = '<b><i class="ti ti-ticket" aria-hidden="true"></i> ' + esc(t('hero.next')) + '</b><small>' +
-        esc(dt.toLocaleDateString(LOCALES[lang], { day: 'numeric', month: 'long' })) + ' · ' + esc(n.lieu || n.titre) + '</small>';
-      hn.href = url || '#dates'; if (url) { hn.target = '_blank'; hn.rel = 'noopener'; } else { hn.removeAttribute('target'); }
-      hn.hidden = false;
-    } else hn.hidden = true;
+    ['hero-next', 'liens-next'].forEach(function (id) {
+      var hn = document.getElementById(id); if (!hn) return;
+      if (up.length) {
+        var n = up[0], dt = parseDate(n.date), url = safeUrl(n.billets);
+        hn.innerHTML = '<b><i class="ti ti-ticket" aria-hidden="true"></i> ' + esc(t('hero.next')) + '</b><small>' +
+          esc(dt.toLocaleDateString(LOCALES[lang], { day: 'numeric', month: 'long' })) + ' · ' + esc(n.lieu || n.titre) + '</small>';
+        hn.href = url || '#dates'; if (url) { hn.target = '_blank'; hn.rel = 'noopener'; } else { hn.removeAttribute('target'); hn.removeAttribute('rel'); }
+        hn.hidden = false;
+      } else hn.hidden = true;
+    });
   }
   var tp = document.getElementById('toggle-past'), pw = document.getElementById('past-wrap');
   tp.addEventListener('click', function () { var o = pw.hidden; pw.hidden = !o; tp.setAttribute('aria-expanded', o); tp.textContent = t(o ? 'dates.hidepast' : 'dates.showpast'); });
