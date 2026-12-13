@@ -98,10 +98,13 @@
   lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
 
   // ---------- The Voice video (loads YouTube only on click) ----------
-  document.getElementById('play-voice').addEventListener('click', function () {
-    var box = this.parentNode;
+  function playVoice() {
+    var box = document.querySelector('#voice .video');
+    if (!box.querySelector('button')) return;
     box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/z7DSsJFUxtA?autoplay=1" title="GLITZ! The Voice Belgique" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-  });
+  }
+  document.getElementById('play-voice').addEventListener('click', playVoice);
+  document.getElementById('play-voice-btn').addEventListener('click', playVoice);
 
   // ---------- audio ----------
   var audio = new Audio(); audio.preload = 'none'; var current = null;

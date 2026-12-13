@@ -77,7 +77,7 @@
   openBtn.className = 'picker-open'; openBtn.type = 'button'; openBtn.textContent = '🎨 Choisir le style';
   var panel = document.createElement('div');
   panel.className = 'picker'; panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Choisir le style');
-  var html = '<h3>Choisissez un style par bloc</h3><p>Cliquez sur une option : la page change tout de suite. « SITE123 » = comme le site actuel. Quand vous avez fini, envoyez vos choix.</p>';
+  var html = '<div class="actions top"><button type="button" id="pk-reset">Reset</button></div><h3>Choisissez un style par bloc</h3><p>Reset = revenir à la proposition de base. Cliquez sur une option : la page change tout de suite. « SITE123 » = comme le site actuel. Quand vous avez fini, envoyez vos choix.</p>';
   BLOCKS.forEach(function (b, i) {
     html += '<div class="row"><b>' + (i + 1) + '. ' + b.label + (b.isNew ? ' <small style="font-weight:400;color:#2a7a2a">· nouveau, n’existait pas sur SITE123</small>' : '') + '</b><div class="opts">' + b.opts.map(function (o, k) {
       return '<button type="button" data-b="' + b.key + '" data-k="' + k + '">' + LET[k].toUpperCase() + '. ' + o.name + (o.s123 ? '<small>comme SITE123</small>' : '') + '</button>';
@@ -104,6 +104,11 @@
     choice[bt.dataset.b] = +bt.dataset.k; apply(choice); refresh();
     var b = BLOCKS.filter(function (x) { return x.key === bt.dataset.b; })[0], el = document.querySelector(b.el);
     if (el && el !== document.body && el.tagName !== 'HEADER') el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('pk-reset').addEventListener('click', function () {
+    choice = fromCode((window.GLITZ_CONFIG || {}).styles || DEFAULTS); apply(choice); refresh();
+    document.getElementById('pk-note').textContent = 'Retour à la proposition de base.';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   openBtn.addEventListener('click', function () { panel.hidden = !panel.hidden; });
   document.getElementById('pk-copy').addEventListener('click', function () {
