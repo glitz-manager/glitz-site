@@ -193,7 +193,8 @@ html { scroll-padding-top:80px; }
 @media (max-width:860px) { nav.menu { top:76px; } }
 .hero .logo { width:150px; height:150px; margin:28px auto 6px; }
 /* the photo is shown whole (never cropped, nothing on top of it), the logo and buttons come below */
-.hero-photo { display:none; width:min(100%, calc(66vh * 1.5)); height:auto; margin:0 auto; }
+.hero-photo { display:none; width:min(100%, calc(66vh * 1.5)); height:auto; margin:36px auto 0; }
+.hero:not([data-v]), .hero[data-v="stage"] { padding-bottom:0; }
 .hero:not([data-v]) .hero-photo.groupe, .hero[data-v="stage"] .hero-photo.scene { display:block; }
 .hero[data-v="banner"] { padding-top:40px; }
 .liens { padding:56px 0; }
