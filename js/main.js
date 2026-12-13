@@ -34,6 +34,7 @@
     return Promise.all([getJSON('data/dates.json'), getJSON('data/galerie.json')]).then(function (r) { return { dates: r[0], photos: r[1] }; });
   }
   function load() {
+    if (CFG.datesCsv) return Promise.all([window.GLITZ_EV.loadDates(''), getJSON('data/galerie.json')]).then(function (r) { return { dates: r[0], photos: r[1] }; });
     if (!CFG.dataUrl) return loadLocal();
     return getJSON(CFG.dataUrl).then(function (d) {
       if (!d || !Array.isArray(d.dates)) throw new Error('bad data');
